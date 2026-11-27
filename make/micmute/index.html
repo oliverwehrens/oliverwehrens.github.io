@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MicMute · make · Oliver Wehrens</title><meta name="description" content="MicMute is a macOS menu bar app that mutes your microphone system-wide through Core Audio, with a hotkey and push-to-talk. No mic access, no network."><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://owehrens.com/make/micmute/"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="theme-color" content="#0c0c0e"><meta property="og:type" content="article"><meta property="og:site_name" content="Oliver Wehrens"><meta property="og:title" content="MicMute · make · Oliver Wehrens"><meta property="og:description" content="MicMute is a macOS menu bar app that mutes your microphone system-wide through Core Audio, with a hotkey and push-to-talk. No mic access, no network."><meta property="og:url" content="https://owehrens.com/make/micmute/"><meta property="og:image" content="https://owehrens.com/_astro/logo.B3sKij5i.png"><meta name="twitter:card" content="summary_large_image"><script defer src="https://t.4004.fyi/script.js" data-website-id="ae7b9a21-3055-4b46-bc57-15eb0c646e2e"></script><script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          document.documentElement.dataset.theme =
+            stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        } catch {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/_doc_.DHUwVTBJ.css"></head> <body> <a class="skip" href="#main">skip to content</a> <header class="site-header"> <div class="wrap header-inner"> <a class="logo" href="/make/" aria-label="make home"> <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"> <rect width="32" height="32" rx="8" fill="currentColor"></rect> <path d="M8 23V10l8 8 8-8v13" fill="none" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path> </svg> <span><span class="dim">owehrens</span>/make</span> </a> <nav class="nav" aria-label="main"> <a href="/">owehrens.com</a> </nav> <div class="tools"> <button class="tool-btn" type="button" id="make-theme" aria-label="toggle color theme"> <span class="theme-icon" aria-hidden="true"></span> </button> </div> </div> </header> <main id="main" class="wrap">  <article class="project c-green"> <header class="project-hero"> <nav class="crumb" aria-label="breadcrumb"><a href="/make/">← projects</a></nav> <div class="meta"> <a class="chip" href="/make/#software">software</a> <span class="status status-beta"><span class="led" aria-hidden="true"></span>beta</span> <span>v0.1.0</span>  </div> <h1>MicMute</h1> <p class="project-tagline">A macOS menu bar app that mutes your microphone for every app at once.</p> <div class="actions"> <a class="btn btn-primary" href="/make/micmute/MicMute-0.1.0.dmg" download> download dmg ↓ </a> </div> </header> <figure class="cover is-contain"><img src="/_astro/logo.B3sKij5i_GYTCX.webp" alt="The MicMute menu open below a green microphone pill in the menu bar, with an orange in-use dot, listing Safari under In Use By and four input devices" loading="eager" fetchpriority="high" decoding="async" width="1024" height="1024"></figure> <div class="project-layout"> <aside class="project-side"> <dl class="facts"> <div><dt>status</dt><dd><span class="status status-beta"><span class="led" aria-hidden="true"></span>beta</span></dd></div> <div><dt>version</dt><dd>0.1.0</dd></div><div><dt>updated</dt><dd>2026-10-22</dd></div><div><dt>platform</dt><dd>macOS 13+</dd></div><div><dt>language</dt><dd>Swift 6</dd></div><div><dt>UI</dt><dd>AppKit, SwiftUI</dd></div><div><dt>audio</dt><dd>Core Audio HAL</dd></div><div><dt>data</dt><dd>local UserDefaults</dd></div><div><dt>network</dt><dd>none</dd></div> </dl> <nav class="pnav" aria-label="MicMute docs"><div class="toc-head">docs</div><ol><li><a href="/make/micmute/" aria-current="page">overview</a></li><li><a href="/make/micmute/docs/install/">install</a></li><li><a href="/make/micmute/docs/configuration/">configuration</a></li><li><a href="/make/micmute/docs/devices/">devices</a></li></ol></nav> </aside> <div class="prose"> <p><strong>A macOS menu bar app that mutes your microphone system-wide.</strong></p>
+<p>MicMute mutes the input device itself through Core Audio, so every app receives silence at once. You toggle it with a click, a hotkey or push-to-talk, and mute state survives restarts. It never records audio, never asks for microphone access, and makes no network connections.</p>
+<h2 id="features"><a class="header-anchor" href="#features" aria-hidden="true">#</a>Features</h2>
+<h3 id="menu-bar-icon"><a class="header-anchor" href="#menu-bar-icon" aria-hidden="true">#</a>Menu bar icon</h3>
+<ul>
+<li>Left-click the icon to toggle mute. Right-click or Control-click opens the menu.</li>
+<li>The default “Pill” style shows a white microphone on green (live) or red (muted). “Colored mic” shows a green or red microphone instead.</li>
+<li>An orange dot pulses on the icon while an app captures from a controlled device. With Reduce Motion on, it stays still.</li>
+<li>The icon is dimmed when there is no device to control.</li>
+</ul>
+<figure class="figure">
+  <img src="01-menubar-icon-states.png" alt="Two rows of menu bar icons. Top row: a green pill with a white microphone, a red pill with a crossed-out microphone, and the green pill with an orange dot. Bottom row: the same three states as a plain green or red microphone." width="600" height="220" loading="lazy" decoding="async">
+  <figcaption>Both icon styles: live, muted, and live while an app uses the microphone</figcaption>
+</figure>
+<h3 id="menu"><a class="header-anchor" href="#menu" aria-hidden="true">#</a>Menu</h3>
+<ul>
+<li>The first line shows “Microphone Live” or “Microphone Muted”, followed by “Mute” or “Unmute” with your toggle shortcut.</li>
+<li>“In Use By” lists the apps capturing from a controlled device, with their icons. A browser’s audio helper shows up as the browser. This list needs macOS 14 or later.</li>
+<li>“Launch at Login”, “Settings…” (⌘,) and “Quit MicMute” sit at the bottom.</li>
+</ul>
+<h3 id="device-selection"><a class="header-anchor" href="#device-selection" aria-hidden="true">#</a>Device selection</h3>
+<ul>
+<li>“Follow Default Input” is on by default. MicMute then controls whatever is selected in System Settings › Sound › Input.</li>
+<li>Click a device under “Input Devices” to control just that device. More clicks add or remove devices.</li>
+<li>Devices marked “can’t be muted” have neither a mute control nor a volume control that reaches silence. You can’t select them.</li>
+<li>MicMute remembers selections by device, so an unplugged mic is controlled again when you plug it back in.</li>
+</ul>
+<figure class="figure">
+  <img src="02-device-selection-menu.png" alt="Menu headed Microphone Muted with an Unmute item. Follow Default Input is unchecked. Under Input Devices, Studio Display Microphone and Sennheiser Profile are checked, MacBook Pro Microphone is unchecked, and iPhone Microphone is greyed out as can&#x27;t be muted." width="333" height="307" loading="lazy" decoding="async">
+  <figcaption>The menu while muted, with two devices selected instead of the default input</figcaption>
+</figure>
+<h3 id="hotkeys-and-push-to-talk"><a class="header-anchor" href="#hotkeys-and-push-to-talk" aria-hidden="true">#</a>Hotkeys and push-to-talk</h3>
+<ul>
+<li>Two global shortcuts: “Toggle mute” and “Push to talk”. Both are unset until you record them in Settings.</li>
+<li>Hold the push-to-talk shortcut to speak while muted. Release it and MicMute mutes again. It does nothing while you are live.</li>
+<li>If the Mac sleeps or the screen locks while you hold push-to-talk, MicMute mutes again.</li>
+<li>Neither shortcut needs Accessibility or Input Monitoring permission.</li>
+</ul>
+<figure class="figure">
+  <img src="03-settings-window.png" alt="MicMute Settings window with recorders for Toggle mute set to Control-Option-M and Push to talk set to Control-Option-Space, a radio group for Menu bar icon with Pill selected, and an unchecked Launch at login box." width="360" height="215" loading="lazy" decoding="async">
+  <figcaption>Settings: two shortcuts, the menu bar icon style and launch at login</figcaption>
+</figure>
+<h3 id="how-mute-behaves"><a class="header-anchor" href="#how-mute-behaves" aria-hidden="true">#</a>How mute behaves</h3>
+<ul>
+<li>Toggling mutes every controlled device if any of them is live, and unmutes them otherwise.</li>
+<li>Mute sticks. While you are muted, a new default input or a selected mic you plug in is muted too.</li>
+<li>Unmute releases every device MicMute muted, including devices it no longer controls. A device that is unplugged at that moment is unmuted when it reconnects.</li>
+<li>Mute state is saved. After a quit, crash or reboot, MicMute restores it on launch.</li>
+</ul>
+<h3 id="changes-from-other-apps"><a class="header-anchor" href="#changes-from-other-apps" aria-hidden="true">#</a>Changes from other apps</h3>
+<ul>
+<li>If another app mutes or unmutes a controlled device, MicMute follows that change.</li>
+<li>For devices muted through their volume, MicMute sets the volume back to zero when another app raises it while you are muted, for example a conferencing app’s automatic gain control.</li>
+<li>If that happens more than 5 times in one second, MicMute stops resetting the volume on that device to avoid a tug-of-war.</li>
+</ul>
+<h2 id="privacy"><a class="header-anchor" href="#privacy" aria-hidden="true">#</a>Privacy</h2>
+<blockquote class="callout callout-note" data-kind="note">
+<p>MicMute never records or reads audio. It only reads and writes the mute and volume controls of your input devices.</p>
+</blockquote>
+<ul>
+<li><strong>No microphone permission.</strong> The app does not request microphone access, because it never opens an audio stream.</li>
+<li><strong>No network.</strong> The app makes no network connections.</li>
+<li><strong>Local state only.</strong> Your device selection, mute state, shortcuts and icon style are stored in the app’s preferences (<code>UserDefaults</code>).</li>
+<li><strong>App names stay local.</strong> The “In Use By” list is read from Core Audio when you open the menu and is not stored.</li>
+</ul>
+<h2 id="requirements"><a class="header-anchor" href="#requirements" aria-hidden="true">#</a>Requirements</h2>
+<ul>
+<li>macOS 13 or later. The “In Use By” list needs macOS 14 or later.</li>
+<li>An input device with a mute control, or a volume control whose minimum is −60 dB or lower.</li>
+</ul>
+<blockquote class="callout callout-note" data-kind="note">
+<p>Microsoft Teams is supported and will sync with the state of the microphone. Other Apps are not tested. Some devices, such as Continuity Camera microphones, can’t be muted at all.</p>
+</blockquote>
+<h2 id="getting-started"><a class="header-anchor" href="#getting-started" aria-hidden="true">#</a>Getting started</h2>
+<ol>
+<li>Build and launch MicMute (see <a href="docs/install/">install</a>). A microphone pill appears in the menu bar. MicMute has no Dock icon.</li>
+<li>Left-click the pill to mute your default input. It turns red.</li>
+<li>Right-click the pill and choose “Settings…”. Record a “Toggle mute” shortcut and, if you want one, a “Push to talk” shortcut.</li>
+<li>Optional: turn on “Launch at login” in Settings or the menu. It is off by default.</li>
+</ol>
+<p>More detail: <a href="docs/install/">install</a>, <a href="docs/configuration/">configuration</a>, <a href="docs/devices/">devices</a>.</p>  <h2 id="downloads">downloads</h2> <ul class="downloads"> <li><a href="/make/micmute/MicMute-0.1.0.dmg" download><span class="dl-ext">dmg</span>MicMute-0.1.0.dmg</a><span class="dim">1.7 MB</span></li> </ul>    <h2 id="changelog">changelog</h2> <ol class="changelog"> <li> <div class="cl-head"><strong>v0.1.0</strong><span class="dim">2026-10-22</span></div> <ul><li>Mute the default input or a chosen set of devices from the menu bar, a hotkey or push-to-talk.</li><li>Choose between a pill and a colored microphone icon in Settings.</li><li>An orange dot on the icon shows when an app is using the microphone.</li><li>The menu lists the apps that are using the microphone.</li></ul> </li> </ol>   </div> </div> </article>  </main> <footer class="site-footer"> <div class="wrap footer-inner"> <div> <span class="dim">©</span> 2026 Oliver Wehrens
+<span class="sep">·</span> <span class="dim">built, printed, soldered.</span> </div> <ul class="footer-links"> <li><a href="/">blog</a></li> <li><a href="/rss.xml">rss</a></li> </ul> </div> </footer> <script type="module" src="/_astro/MakeLayout.astro_astro_type_script_index_0_lang.9-8_K50b.js"></script> </body> </html>

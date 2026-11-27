@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Configuration · MicMute · make · Oliver Wehrens</title><meta name="description" content="Every MicMute setting and menu item, where MicMute stores its state, and the two diagnostic command-line flags for inspecting devices."><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://owehrens.com/make/micmute/docs/configuration/"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="theme-color" content="#0c0c0e"><meta property="og:type" content="article"><meta property="og:site_name" content="Oliver Wehrens"><meta property="og:title" content="Configuration · MicMute · make · Oliver Wehrens"><meta property="og:description" content="Every MicMute setting and menu item, where MicMute stores its state, and the two diagnostic command-line flags for inspecting devices."><meta property="og:url" content="https://owehrens.com/make/micmute/docs/configuration/"><meta name="twitter:card" content="summary_large_image"><script defer src="https://t.4004.fyi/script.js" data-website-id="ae7b9a21-3055-4b46-bc57-15eb0c646e2e"></script><script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          document.documentElement.dataset.theme =
+            stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        } catch {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/_doc_.DHUwVTBJ.css"></head> <body> <a class="skip" href="#main">skip to content</a> <header class="site-header"> <div class="wrap header-inner"> <a class="logo" href="/make/" aria-label="make home"> <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"> <rect width="32" height="32" rx="8" fill="currentColor"></rect> <path d="M8 23V10l8 8 8-8v13" fill="none" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path> </svg> <span><span class="dim">owehrens</span>/make</span> </a> <nav class="nav" aria-label="main"> <a href="/">owehrens.com</a> </nav> <div class="tools"> <button class="tool-btn" type="button" id="make-theme" aria-label="toggle color theme"> <span class="theme-icon" aria-hidden="true"></span> </button> </div> </div> </header> <main id="main" class="wrap">  <article class="project c-green"> <header class="post-header"> <nav class="crumb" aria-label="breadcrumb"><a href="/make/">projects</a><span>/</span><a href="/make/micmute/">MicMute</a></nav> <h1>Configuration</h1>  </header> <div class="project-layout"> <aside class="project-side"><nav class="pnav" aria-label="MicMute docs"><div class="toc-head">docs</div><ol><li><a href="/make/micmute/">overview</a></li><li><a href="/make/micmute/docs/install/">install</a></li><li><a href="/make/micmute/docs/configuration/" aria-current="page">configuration</a></li><li><a href="/make/micmute/docs/devices/">devices</a></li></ol></nav></aside> <div class="prose"><h2 id="settings-window"><a class="header-anchor" href="#settings-window" aria-hidden="true">#</a>Settings window</h2>
+<p>Open it with “Settings…” in the menu (⌘, while the menu is open).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td>Toggle mute</td><td>unset</td><td>Global shortcut that toggles mute, the same as a left-click on the icon.</td></tr><tr><td>Push to talk</td><td>unset</td><td>Hold to unmute while muted. Release to mute again. Does nothing while live.</td></tr><tr><td>Menu bar icon</td><td>Pill</td><td>”Pill”: white microphone on a green or red pill. “Colored mic”: green or red microphone.</td></tr><tr><td>Launch at login</td><td>off</td><td>Registers MicMute as a login item.</td></tr></tbody></table>
+<h2 id="menu"><a class="header-anchor" href="#menu" aria-hidden="true">#</a>Menu</h2>
+<p>Right-click or Control-click the icon.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Item</th><th>What it does</th></tr></thead><tbody><tr><td>Microphone Live / Muted</td><td>Current state. Not clickable.</td></tr><tr><td>Mute / Unmute</td><td>Toggles mute. Shows your toggle shortcut.</td></tr><tr><td>In Use By</td><td>Apps capturing from a controlled device. Shown only when there are any. macOS 14 or later.</td></tr><tr><td>Follow Default Input</td><td>Controls the system default input. On by default.</td></tr><tr><td>Default input can’t be muted</td><td>Shown under “Follow Default Input” when the default input has no usable control.</td></tr><tr><td>Input Devices</td><td>All input devices. A check marks the devices MicMute controls. “(default)” marks the system default.</td></tr><tr><td>Launch at Login</td><td>Same as the setting.</td></tr><tr><td>Settings…</td><td>Opens the Settings window.</td></tr><tr><td>Quit MicMute</td><td>Quits. Muted devices stay muted.</td></tr></tbody></table>
+<p>Clicking a device while “Follow Default Input” is on switches to controlling only that device. Later clicks add or remove devices. Choose “Follow Default Input” again to go back.</p>
+<h2 id="icon-tooltip"><a class="header-anchor" href="#icon-tooltip" aria-hidden="true">#</a>Icon tooltip</h2>
+<p>Hover over the icon to read the state as text: “Microphone live” or “Microphone muted”, plus ”– no device to control” or ”– in use by an app” when they apply.</p>
+<h2 id="stored-data"><a class="header-anchor" href="#stored-data" aria-hidden="true">#</a>Stored data</h2>
+<p>MicMute keeps its state in its preferences domain, <code>de.wehrens.MicMute</code>. Nothing else is written to disk.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Key</th><th>Contents</th></tr></thead><tbody><tr><td><code>selection</code></td><td>Mode (follow default or explicit) and the UIDs of the selected devices. Kept while a device is unplugged.</td></tr><tr><td><code>muteState</code></td><td>Whether you are muted, and for each device MicMute muted: how it was muted and, for volume-muted devices, the volume before muting.</td></tr><tr><td><code>iconStyle</code></td><td><code>pill</code> or <code>glyph</code></td></tr><tr><td><code>KeyboardShortcuts_toggleMute</code>, <code>KeyboardShortcuts_pushToTalk</code></td><td>The recorded shortcuts</td></tr></tbody></table>
+<p>To reset everything, quit MicMute and run:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">defaults</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> delete</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> de.wehrens.MicMute</span></span></code></pre>
+<h2 id="diagnostics"><a class="header-anchor" href="#diagnostics" aria-hidden="true">#</a>Diagnostics</h2>
+<p>The app binary takes two flags. Run them from Terminal.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">MicMute.app/Contents/MacOS/MicMute</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --list-devices</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">MicMute.app/Contents/MacOS/MicMute</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --watch-devices</span></span></code></pre>
+<p><code>--list-devices</code> prints every input device with its UID and how MicMute would mute it, then exits:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>MacBook Pro Microphone (default) | BuiltInMicrophoneDevice | mute control [0]</span></span>
+<span class="line"><span>Studio Display Microphone | &#x3C;uid> | mute control [0]</span></span>
+<span class="line"><span>iPhone Microphone | &#x3C;uid> | unsupported</span></span></code></pre>
+<p>The mechanism is <code>mute control [elements]</code>, <code>volume fallback [elements]</code> or <code>unsupported</code>.</p>
+<p><code>--watch-devices</code> prints the device list and the current targets, then every mute and volume change as it happens, until you press Ctrl-C. It does not mute anything. Use it to see what another app does to your mic.</p></div> </div> </article>  </main> <footer class="site-footer"> <div class="wrap footer-inner"> <div> <span class="dim">©</span> 2026 Oliver Wehrens
+<span class="sep">·</span> <span class="dim">built, printed, soldered.</span> </div> <ul class="footer-links"> <li><a href="/">blog</a></li> <li><a href="/rss.xml">rss</a></li> </ul> </div> </footer> <script type="module" src="/_astro/MakeLayout.astro_astro_type_script_index_0_lang.9-8_K50b.js"></script> </body> </html>
