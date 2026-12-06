@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ostrom Integration · make · Oliver Wehrens</title><meta name="description" content="Home Assistant integration for Ostrom customers: hourly spot prices for today and tomorrow, plus hourly consumption and cost for the Energy dashboard."><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://owehrens.com/make/ostrom-integration/"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="theme-color" content="#0c0c0e"><meta property="og:type" content="article"><meta property="og:site_name" content="Oliver Wehrens"><meta property="og:title" content="Ostrom Integration · make · Oliver Wehrens"><meta property="og:description" content="Home Assistant integration for Ostrom customers: hourly spot prices for today and tomorrow, plus hourly consumption and cost for the Energy dashboard."><meta property="og:url" content="https://owehrens.com/make/ostrom-integration/"><meta property="og:image" content="https://owehrens.com/_astro/cover.d0Cv1fBf.png"><meta name="twitter:card" content="summary_large_image"><script defer src="https://t.4004.fyi/script.js" data-website-id="ae7b9a21-3055-4b46-bc57-15eb0c646e2e"></script><script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          document.documentElement.dataset.theme =
+            stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        } catch {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/_doc_.DHUwVTBJ.css"></head> <body> <a class="skip" href="#main">skip to content</a> <header class="site-header"> <div class="wrap header-inner"> <a class="logo" href="/make/" aria-label="make home"> <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"> <rect width="32" height="32" rx="8" fill="currentColor"></rect> <path d="M8 23V10l8 8 8-8v13" fill="none" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path> </svg> <span><span class="dim">owehrens</span>/make</span> </a> <nav class="nav" aria-label="main"> <a href="/">owehrens.com</a> </nav> <div class="tools"> <button class="tool-btn" type="button" id="make-theme" aria-label="toggle color theme"> <span class="theme-icon" aria-hidden="true"></span> </button> </div> </div> </header> <main id="main" class="wrap">  <article class="project c-cyan"> <header class="project-hero"> <nav class="crumb" aria-label="breadcrumb"><a href="/make/">← projects</a></nav> <div class="meta"> <a class="chip" href="/make/#home-automation">home automation</a> <span class="status status-maintained"><span class="led" aria-hidden="true"></span>maintained</span> <span>v1.5</span>  </div> <h1>Ostrom Integration</h1> <p class="project-tagline">Ostrom spot prices, hourly consumption and cost in Home Assistant.</p> <div class="actions"> <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=oliverwehrens&repository=homeassistant_ostrom_integration&category=integration" rel="noopener"> open in HACS ↗ </a><a class="btn" href="https://github.com/oliverwehrens/homeassistant_ostrom_integration" rel="noopener"> source ↗ </a><a class="btn" href="https://docs.ostrom-api.io/reference/api-access" rel="noopener"> ostrom api ↗ </a> </div> </header> <figure class="cover is-cover"><img src="/_astro/cover.d0Cv1fBf_Dy16U.webp" alt="Home Assistant dashboard with tiles for the current, next-hour, minimum, average and maximum electricity price, a bar chart of hourly prices for today and tomorrow, and a line chart of the price history" loading="eager" fetchpriority="high" decoding="async" width="1600" height="1000"></figure> <div class="project-layout"> <aside class="project-side"> <dl class="facts"> <div><dt>status</dt><dd><span class="status status-maintained"><span class="led" aria-hidden="true"></span>maintained</span></dd></div> <div><dt>version</dt><dd>1.5</dd></div><div><dt>updated</dt><dd>2026-12-06</dd></div><div><dt>license</dt><dd>MIT</dd></div><div><dt>platform</dt><dd>Home Assistant</dd></div><div><dt>language</dt><dd>Python</dd></div><div><dt>data source</dt><dd>Ostrom API</dd></div><div><dt>update interval</dt><dd>10 minutes</dd></div><div><dt>sensors</dt><dd>7</dd></div><div><dt>statistics</dt><dd>consumption (Wh), cost (EUR)</dd></div><div><dt>install</dt><dd>HACS custom repository</dd></div> </dl> <nav class="pnav" aria-label="Ostrom Integration docs"><div class="toc-head">docs</div><ol><li><a href="/make/ostrom-integration/" aria-current="page">overview</a></li><li><a href="/make/ostrom-integration/docs/install/">install</a></li><li><a href="/make/ostrom-integration/docs/configuration/">configuration</a></li><li><a href="/make/ostrom-integration/docs/energy/">energy and cost</a></li></ol></nav> </aside> <div class="prose"> <p><strong>A Home Assistant integration for Ostrom electricity customers.</strong></p>
+<p>It reads the hourly spot prices for your ZIP code from the Ostrom API and shows them as seven sensors, for today and, once published, tomorrow. It also imports your hourly consumption and its cost into Home Assistant’s long-term statistics, so the Energy dashboard shows what each hour cost at the dynamic price. It talks only to the Ostrom API with your own API client. No other service or account is involved.</p>
+<h2 id="features"><a class="header-anchor" href="#features" aria-hidden="true">#</a>Features</h2>
+<h3 id="setup-with-your-ostrom-api-client"><a class="header-anchor" href="#setup-with-your-ostrom-api-client" aria-hidden="true">#</a>Setup with your Ostrom API client</h3>
+<ul>
+<li>You enter “Client ID”, “Client Secret”, “ZIP Code” and “Environment” (“Production” or “Sandbox”).</li>
+<li>The integration checks the credentials against the Ostrom API before it saves them.</li>
+<li>You can change all four values later under “Configure” on the integration. It reloads with the new values.</li>
+</ul>
+<figure class="figure">
+  <img src="01-setup-dialog.png" alt="Home Assistant dialog titled Ostrom Energy with fields Client ID, Client Secret, ZIP Code and an Environment dropdown set to Production" width="399" height="508" loading="lazy" decoding="async">
+  <figcaption>The setup dialog asks for the API client, your ZIP code and the environment</figcaption>
+</figure>
+<h3 id="price-sensors"><a class="header-anchor" href="#price-sensors" aria-hidden="true">#</a>Price sensors</h3>
+<ul>
+<li>“Spot Price” and “Next Hour Price” in €/kWh, including VAT, taxes and levies.</li>
+<li>“Average Price”, “Lowest Price” and “Highest Price” across all hours the API has returned: today, plus tomorrow after Ostrom publishes it in the afternoon.</li>
+<li>“Lowest Price Time” and “Highest Price Time” are timestamps, so you can trigger automations on the cheapest hour.</li>
+<li>“Spot Price” carries every hourly price as the <code>prices</code> attribute, keyed by local time, for charts and templates.</li>
+</ul>
+<figure class="figure">
+  <img src="02-sensors.png" alt="Home Assistant device page for Ostrom Energy listing Average Price 0.30, Highest Price 0.38, Highest Price Time Tomorrow, Lowest Price 0.25, Lowest Price Time 13 hours ago, Next Hour Price 0.31 and Spot Price 0.27 euro per kilowatt hour" width="1600" height="1000" loading="lazy" decoding="async">
+  <figcaption>The Ostrom Energy device with its seven sensors</figcaption>
+</figure>
+<h3 id="hourly-consumption-and-cost"><a class="header-anchor" href="#hourly-consumption-and-cost" aria-hidden="true">#</a>Hourly consumption and cost</h3>
+<ul>
+<li>Imports “Ostrom Hourly Energy Consumption” (Wh) from your active electricity contract.</li>
+<li>Calculates “Ostrom Hourly Energy Cost” (EUR) per hour: kWh × the spot price of that hour, including taxes and levies.</li>
+<li>On first start it imports your full history, in 30-day steps backwards until the API returns no older data.</li>
+<li>Ostrom publishes consumption per full day after the day ends. Today’s hours appear tomorrow.</li>
+</ul>
+<figure class="figure">
+  <img src="03-consumption-and-cost-chart.png" alt="Bar chart of daily consumption between 8 and 12 kWh from 7 November to 5 December, with a line for daily cost between 2.50 and 3.75 euro" width="1600" height="467" loading="lazy" decoding="async">
+  <figcaption>Daily consumption in kWh (bars) and cost in euro (line) for the last 30 days, from the example dashboard</figcaption>
+</figure>
+<h3 id="energy-dashboard"><a class="header-anchor" href="#energy-dashboard" aria-hidden="true">#</a>Energy dashboard</h3>
+<ul>
+<li>Add “Ostrom Hourly Energy Consumption” as grid consumption.</li>
+<li>For cost, choose “Use an entity tracking the total costs” and pick “Ostrom Hourly Energy Cost”.</li>
+<li>The monthly Ostrom base fee and the grid fees are not included in the cost.</li>
+</ul>
+<figure class="figure">
+  <img src="04-energy-dashboard.png" alt="Home Assistant Energy dashboard for 5 December 2026 with hourly bars and a sources table showing 11.03 kWh and 3.42 euro" width="1600" height="1000" loading="lazy" decoding="async">
+  <figcaption>The Energy dashboard for one day: hourly usage from Ostrom and the cost at the hourly price</figcaption>
+</figure>
+<p><img alt="Configure grid consumption dialog with the Ostrom consumption statistic and the Ostrom cost statistic selected under Use an entity tracking the total costs" loading="lazy" decoding="async" fetchpriority="auto" width="430" height="714" src="/_astro/05-energy-cost-setting.CA9zK7bl_2dWO0m.webp" ></p>
+<h3 id="repair-for-old-history"><a class="header-anchor" href="#repair-for-old-history" aria-hidden="true">#</a>Repair for old history</h3>
+<ul>
+<li>Versions before 1.2 stored consumption in the wrong unit and counted some hours twice.</li>
+<li>On startup the integration checks the stored history. If it finds such data, a repair appears under Settings › System › Repairs: “Ostrom consumption history is wrong”.</li>
+<li>Submitting it deletes the Ostrom consumption and cost statistics and imports them again. The action <code>ostrom.rebuild_statistics</code> does the same.</li>
+</ul>
+<h2 id="privacy"><a class="header-anchor" href="#privacy" aria-hidden="true">#</a>Privacy</h2>
+<blockquote class="callout callout-note" data-kind="note">
+<p>The integration only talks to the Ostrom API (<code>auth.production.ostrom-api.io</code> and <code>production.ostrom-api.io</code>, or the sandbox hosts). Prices, consumption and cost are stored in your Home Assistant database.</p>
+</blockquote>
+<ul>
+<li><strong>Your own API client.</strong> You create the client ID and secret in the Ostrom developer portal. Home Assistant stores them in its config entry.</li>
+<li><strong>Read only.</strong> It reads prices, your contract list and consumption. It changes nothing in your Ostrom account.</li>
+<li><strong>No other services.</strong> No telemetry, no third-party price feed.</li>
+</ul>
+<h2 id="requirements"><a class="header-anchor" href="#requirements" aria-hidden="true">#</a>Requirements</h2>
+<ul>
+<li>Home Assistant with the recorder enabled (it is by default).</li>
+<li>An Ostrom electricity contract and an API client from the <a href="https://developer.ostrom-api.io/" rel="noopener">Ostrom developer portal</a>.</li>
+<li>HACS, or manual copying of the integration folder.</li>
+<li>Optional for the example dashboard: <a href="https://github.com/RomRider/apexcharts-card" rel="noopener">ApexCharts Card</a> from HACS.</li>
+</ul>
+<h2 id="getting-started"><a class="header-anchor" href="#getting-started" aria-hidden="true">#</a>Getting started</h2>
+<ol>
+<li>Create an API client in the Ostrom developer portal and note the client ID and secret.</li>
+<li>In HACS, add <code>https://github.com/oliverwehrens/homeassistant_ostrom_integration</code> as a custom repository of type “Integration” and download it.</li>
+<li>Restart Home Assistant.</li>
+<li>Go to Settings › Devices &#x26; services › Add integration, search for “Ostrom Integration” and enter client ID, secret and your ZIP code.</li>
+<li>The price sensors fill within a few seconds. The consumption history import runs in the background and takes a few minutes. The cost history can take one more update (about 10 minutes) to appear.</li>
+<li>Add the two statistics to the Energy dashboard under Settings › Dashboards › Energy.</li>
+</ol>
+<p>More detail: <a href="docs/install/">install</a>, <a href="docs/configuration/">configuration</a>, <a href="docs/energy/">energy and cost</a>.</p>    <h2 id="changelog">changelog</h2> <ol class="changelog"> <li> <div class="cl-head"><strong>v1.5</strong><span class="dim">2026-12-06</span></div> <ul><li>New hourly cost statistic for cost tracking in the Energy dashboard, backfilled for the full history.</li><li>Consumption is imported as soon as Ostrom publishes it, instead of 24 hours later.</li><li>A repair finds history written by versions before 1.2 and imports it again.</li><li>Credentials, ZIP code and environment can be changed under &quot;Configure&quot;.</li></ul> </li><li> <div class="cl-head"><strong>v1.4</strong><span class="dim">2026-10-14</span></div> <ul><li>Prices cover the whole of tomorrow once Ostrom publishes them.</li><li>Prices for the full current day are kept, not only the remaining hours.</li></ul> </li><li> <div class="cl-head"><strong>v1.3</strong><span class="dim">2026-07-02</span></div> <ul><li>Retries the login with a backoff when the API rate limit (HTTP 429) is hit.</li><li>Sensors keep their last values during rate limits and network errors.</li></ul> </li><li> <div class="cl-head"><strong>v1.2</strong><span class="dim">2026-04-25</span></div> <ul><li>Hourly consumption is stored in the correct unit (Wh).</li><li>Hours are no longer counted twice in the running total.</li><li>Fixed time zone handling for consumption history.</li></ul> </li><li> <div class="cl-head"><strong>v1.1.2</strong><span class="dim">2026-01-26</span></div> <ul><li>Consumption statistic declares its unit class for newer Home Assistant versions.</li></ul> </li><li> <div class="cl-head"><strong>v1.1.1</strong><span class="dim">2025-12-06</span></div> <ul><li>Version number update, no functional changes.</li></ul> </li><li> <div class="cl-head"><strong>v1.1.0</strong><span class="dim">2025-11-29</span></div> <ul><li>Imports hourly consumption history from your Ostrom contract as a statistic for the Energy dashboard.</li><li>Prices update every 10 minutes.</li></ul> </li><li> <div class="cl-head"><strong>v1.0.3</strong><span class="dim">2025-07-11</span></div> <ul><li>Integration domain renamed to `ostrom` so HACS installs it correctly.</li></ul> </li><li> <div class="cl-head"><strong>v1.0.2</strong><span class="dim">2025-07-09</span></div> <ul><li>First release for installation through HACS.</li></ul> </li> </ol>   </div> </div> </article>  </main> <footer class="site-footer"> <div class="wrap footer-inner"> <div> <span class="dim">©</span> 2026 Oliver Wehrens
+<span class="sep">·</span> <span class="dim">built, printed, soldered.</span> </div> <ul class="footer-links"> <li><a href="/">blog</a></li> <li><a href="/rss.xml">rss</a></li> </ul> </div> </footer> <script type="module" src="/_astro/MakeLayout.astro_astro_type_script_index_0_lang.9-8_K50b.js"></script> </body> </html>

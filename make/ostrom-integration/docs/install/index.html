@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Install · Ostrom Integration · make · Oliver Wehrens</title><meta name="description" content="Install the Ostrom integration for Home Assistant through HACS or by hand, and create the Ostrom API client it needs."><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://owehrens.com/make/ostrom-integration/docs/install/"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="theme-color" content="#0c0c0e"><meta property="og:type" content="article"><meta property="og:site_name" content="Oliver Wehrens"><meta property="og:title" content="Install · Ostrom Integration · make · Oliver Wehrens"><meta property="og:description" content="Install the Ostrom integration for Home Assistant through HACS or by hand, and create the Ostrom API client it needs."><meta property="og:url" content="https://owehrens.com/make/ostrom-integration/docs/install/"><meta name="twitter:card" content="summary_large_image"><script defer src="https://t.4004.fyi/script.js" data-website-id="ae7b9a21-3055-4b46-bc57-15eb0c646e2e"></script><script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          document.documentElement.dataset.theme =
+            stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        } catch {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/_doc_.DHUwVTBJ.css"></head> <body> <a class="skip" href="#main">skip to content</a> <header class="site-header"> <div class="wrap header-inner"> <a class="logo" href="/make/" aria-label="make home"> <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"> <rect width="32" height="32" rx="8" fill="currentColor"></rect> <path d="M8 23V10l8 8 8-8v13" fill="none" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path> </svg> <span><span class="dim">owehrens</span>/make</span> </a> <nav class="nav" aria-label="main"> <a href="/">owehrens.com</a> </nav> <div class="tools"> <button class="tool-btn" type="button" id="make-theme" aria-label="toggle color theme"> <span class="theme-icon" aria-hidden="true"></span> </button> </div> </div> </header> <main id="main" class="wrap">  <article class="project c-cyan"> <header class="post-header"> <nav class="crumb" aria-label="breadcrumb"><a href="/make/">projects</a><span>/</span><a href="/make/ostrom-integration/">Ostrom Integration</a></nav> <h1>Install</h1>  </header> <div class="project-layout"> <aside class="project-side"><nav class="pnav" aria-label="Ostrom Integration docs"><div class="toc-head">docs</div><ol><li><a href="/make/ostrom-integration/">overview</a></li><li><a href="/make/ostrom-integration/docs/install/" aria-current="page">install</a></li><li><a href="/make/ostrom-integration/docs/configuration/">configuration</a></li><li><a href="/make/ostrom-integration/docs/energy/">energy and cost</a></li></ol></nav></aside> <div class="prose"><h2 id="create-an-ostrom-api-client"><a class="header-anchor" href="#create-an-ostrom-api-client" aria-hidden="true">#</a>Create an Ostrom API client</h2>
+<ol>
+<li>Sign in to the <a href="https://developer.ostrom-api.io/" rel="noopener">Ostrom developer portal</a>.</li>
+<li>Create a client for the production environment.</li>
+<li>Copy the client ID and the client secret. You enter both in Home Assistant.</li>
+</ol>
+<p>The integration uses the OAuth2 client credentials flow. It requests a token from <code>https://auth.production.ostrom-api.io/oauth2/token</code> and checks it against <code>/me</code> before it saves the setup.</p>
+<h2 id="install-with-hacs"><a class="header-anchor" href="#install-with-hacs" aria-hidden="true">#</a>Install with HACS</h2>
+<p>The integration is not in the HACS default list. Add it as a custom repository:</p>
+<ol>
+<li>Open HACS, then ⋮ › “Custom repositories”.</li>
+<li>Repository: <code>https://github.com/oliverwehrens/homeassistant_ostrom_integration</code>, type: “Integration”.</li>
+<li>Download “Ostrom” and restart Home Assistant.</li>
+</ol>
+<h2 id="install-by-hand"><a class="header-anchor" href="#install-by-hand" aria-hidden="true">#</a>Install by hand</h2>
+<ol>
+<li>Copy the folder <code>custom_components/ostrom</code> from the repository to <code>config/custom_components/ostrom</code>.</li>
+<li>Restart Home Assistant.</li>
+</ol>
+<h2 id="add-the-integration"><a class="header-anchor" href="#add-the-integration" aria-hidden="true">#</a>Add the integration</h2>
+<ol>
+<li>Settings › Devices &#x26; services › “Add integration”.</li>
+<li>Search for “Ostrom Integration”.</li>
+<li>Enter “Client ID”, “Client Secret” and “ZIP Code”. Leave “Environment” on “Production”.</li>
+<li>Submit. If the credentials are wrong, the form shows “Failed to connect”.</li>
+</ol>
+<p>The entry is named “Ostrom Energy (<zip code="">)” and creates one device, “Ostrom Energy”, with seven sensors. See <a href="../configuration/">configuration</a> for what each one shows.</zip></p>
+<h2 id="remove"><a class="header-anchor" href="#remove" aria-hidden="true">#</a>Remove</h2>
+<p>Delete the entry under Settings › Devices &#x26; services › Ostrom Integration. The imported consumption and cost statistics stay in the recorder database until you delete them under Developer tools › Statistics.</p></div> </div> </article>  </main> <footer class="site-footer"> <div class="wrap footer-inner"> <div> <span class="dim">©</span> 2026 Oliver Wehrens
+<span class="sep">·</span> <span class="dim">built, printed, soldered.</span> </div> <ul class="footer-links"> <li><a href="/">blog</a></li> <li><a href="/rss.xml">rss</a></li> </ul> </div> </footer> <script type="module" src="/_astro/MakeLayout.astro_astro_type_script_index_0_lang.9-8_K50b.js"></script> </body> </html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Energy dashboard and cost · Ostrom Integration · make · Oliver Wehrens</title><meta name="description" content="How the Ostrom integration imports hourly consumption and cost into Home Assistant statistics, how cost is calculated, and how to repair old history."><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://owehrens.com/make/ostrom-integration/docs/energy/"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="theme-color" content="#0c0c0e"><meta property="og:type" content="article"><meta property="og:site_name" content="Oliver Wehrens"><meta property="og:title" content="Energy dashboard and cost · Ostrom Integration · make · Oliver Wehrens"><meta property="og:description" content="How the Ostrom integration imports hourly consumption and cost into Home Assistant statistics, how cost is calculated, and how to repair old history."><meta property="og:url" content="https://owehrens.com/make/ostrom-integration/docs/energy/"><meta name="twitter:card" content="summary_large_image"><script defer src="https://t.4004.fyi/script.js" data-website-id="ae7b9a21-3055-4b46-bc57-15eb0c646e2e"></script><script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          document.documentElement.dataset.theme =
+            stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        } catch {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/_doc_.DHUwVTBJ.css"></head> <body> <a class="skip" href="#main">skip to content</a> <header class="site-header"> <div class="wrap header-inner"> <a class="logo" href="/make/" aria-label="make home"> <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"> <rect width="32" height="32" rx="8" fill="currentColor"></rect> <path d="M8 23V10l8 8 8-8v13" fill="none" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path> </svg> <span><span class="dim">owehrens</span>/make</span> </a> <nav class="nav" aria-label="main"> <a href="/">owehrens.com</a> </nav> <div class="tools"> <button class="tool-btn" type="button" id="make-theme" aria-label="toggle color theme"> <span class="theme-icon" aria-hidden="true"></span> </button> </div> </div> </header> <main id="main" class="wrap">  <article class="project c-cyan"> <header class="post-header"> <nav class="crumb" aria-label="breadcrumb"><a href="/make/">projects</a><span>/</span><a href="/make/ostrom-integration/">Ostrom Integration</a></nav> <h1>Energy dashboard and cost</h1>  </header> <div class="project-layout"> <aside class="project-side"><nav class="pnav" aria-label="Ostrom Integration docs"><div class="toc-head">docs</div><ol><li><a href="/make/ostrom-integration/">overview</a></li><li><a href="/make/ostrom-integration/docs/install/">install</a></li><li><a href="/make/ostrom-integration/docs/configuration/">configuration</a></li><li><a href="/make/ostrom-integration/docs/energy/" aria-current="page">energy and cost</a></li></ol></nav></aside> <div class="prose"><h2 id="statistics"><a class="header-anchor" href="#statistics" aria-hidden="true">#</a>Statistics</h2>
+<p>The integration writes two external statistics to the recorder. They are not entities, so they do not appear in the entity list.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Statistic</th><th>ID</th><th>Unit</th></tr></thead><tbody><tr><td>Ostrom Hourly Energy Consumption</td><td><code>ostrom:ostrom_hourly_consumption_energy</code></td><td>Wh</td></tr><tr><td>Ostrom Hourly Energy Cost</td><td><code>ostrom:ostrom_hourly_consumption_cost</code></td><td>EUR</td></tr></tbody></table>
+<p>Both are shared by all Ostrom entries in one Home Assistant installation. Consumption comes from the first active electricity contract of the account.</p>
+<h2 id="when-data-arrives"><a class="header-anchor" href="#when-data-arrives" aria-hidden="true">#</a>When data arrives</h2>
+<ul>
+<li>Ostrom publishes consumption per full day after the day ends. Yesterday’s hours appear during today. Today’s hours are not available until tomorrow.</li>
+<li>Every update (every 10 minutes) asks for hours after the last stored one, up to one hour before now.</li>
+<li>The first sync imports the full history. It walks backwards in 30-day steps until the API returns no older data, with a 3-second pause between requests. This runs in the background and takes a few minutes. The price sensors work in the meantime.</li>
+</ul>
+<h2 id="how-the-cost-is-calculated"><a class="header-anchor" href="#how-the-cost-is-calculated" aria-hidden="true">#</a>How the cost is calculated</h2>
+<p>For each hour:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>cost [EUR] = kWh × (grossKwhPrice + grossKwhTaxAndLevies) / 100</span></span></code></pre>
+<p><code>grossKwhPrice</code> is the hourly spot price for your ZIP code. <code>grossKwhTaxAndLevies</code> covers taxes and levies. Both include VAT.</p>
+<ul>
+<li>The monthly Ostrom base fee and the grid fees are not included.</li>
+<li>The cost is derived from the stored consumption statistic, so existing history gets its cost on the first run.</li>
+<li>Hours without a spot price are skipped and logged as a warning.</li>
+</ul>
+<h2 id="set-up-the-energy-dashboard"><a class="header-anchor" href="#set-up-the-energy-dashboard" aria-hidden="true">#</a>Set up the Energy dashboard</h2>
+<ol>
+<li>Settings › Dashboards › Energy.</li>
+<li>Under “Electricity grid” › “Grid consumption”, add “Ostrom Hourly Energy Consumption”.</li>
+<li>For costs, choose “Use an entity tracking the total costs” and select “Ostrom Hourly Energy Cost”.</li>
+</ol>
+<h2 id="repair-history-from-versions-before-1-2"><a class="header-anchor" href="#repair-history-from-versions-before-1-2" aria-hidden="true">#</a>Repair history from versions before 1.2</h2>
+<p>Versions before 1.2 stored hourly consumption in kWh inside a Wh statistic and counted some hours several times. Monthly consumption then looks many times too high.</p>
+<p>On startup the integration counts stored hours with fractional Wh values. At 24 or more, it shows a repair under Settings › System › Repairs: “Ostrom consumption history is wrong”.</p>
+<blockquote class="callout callout-caution" data-kind="caution">
+<p>Submitting the repair deletes both Ostrom statistics and imports the full history again from the Ostrom API. Your Energy dashboard settings stay. History older than what the API still returns is lost.</p>
+</blockquote>
+<p>You can start the same rebuild with the action <code>ostrom.rebuild_statistics</code> under Developer tools › Actions. It has no fields.</p></div> </div> </article>  </main> <footer class="site-footer"> <div class="wrap footer-inner"> <div> <span class="dim">©</span> 2026 Oliver Wehrens
+<span class="sep">·</span> <span class="dim">built, printed, soldered.</span> </div> <ul class="footer-links"> <li><a href="/">blog</a></li> <li><a href="/rss.xml">rss</a></li> </ul> </div> </footer> <script type="module" src="/_astro/MakeLayout.astro_astro_type_script_index_0_lang.9-8_K50b.js"></script> </body> </html>

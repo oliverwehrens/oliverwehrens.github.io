@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Configuration and sensors · Ostrom Integration · make · Oliver Wehrens</title><meta name="description" content="Settings of the Ostrom integration for Home Assistant, every sensor and attribute it creates, and how it handles rate limits and errors."><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://owehrens.com/make/ostrom-integration/docs/configuration/"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="theme-color" content="#0c0c0e"><meta property="og:type" content="article"><meta property="og:site_name" content="Oliver Wehrens"><meta property="og:title" content="Configuration and sensors · Ostrom Integration · make · Oliver Wehrens"><meta property="og:description" content="Settings of the Ostrom integration for Home Assistant, every sensor and attribute it creates, and how it handles rate limits and errors."><meta property="og:url" content="https://owehrens.com/make/ostrom-integration/docs/configuration/"><meta name="twitter:card" content="summary_large_image"><script defer src="https://t.4004.fyi/script.js" data-website-id="ae7b9a21-3055-4b46-bc57-15eb0c646e2e"></script><script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          document.documentElement.dataset.theme =
+            stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        } catch {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/_doc_.DHUwVTBJ.css"></head> <body> <a class="skip" href="#main">skip to content</a> <header class="site-header"> <div class="wrap header-inner"> <a class="logo" href="/make/" aria-label="make home"> <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"> <rect width="32" height="32" rx="8" fill="currentColor"></rect> <path d="M8 23V10l8 8 8-8v13" fill="none" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path> </svg> <span><span class="dim">owehrens</span>/make</span> </a> <nav class="nav" aria-label="main"> <a href="/">owehrens.com</a> </nav> <div class="tools"> <button class="tool-btn" type="button" id="make-theme" aria-label="toggle color theme"> <span class="theme-icon" aria-hidden="true"></span> </button> </div> </div> </header> <main id="main" class="wrap">  <article class="project c-cyan"> <header class="post-header"> <nav class="crumb" aria-label="breadcrumb"><a href="/make/">projects</a><span>/</span><a href="/make/ostrom-integration/">Ostrom Integration</a></nav> <h1>Configuration and sensors</h1>  </header> <div class="project-layout"> <aside class="project-side"><nav class="pnav" aria-label="Ostrom Integration docs"><div class="toc-head">docs</div><ol><li><a href="/make/ostrom-integration/">overview</a></li><li><a href="/make/ostrom-integration/docs/install/">install</a></li><li><a href="/make/ostrom-integration/docs/configuration/" aria-current="page">configuration</a></li><li><a href="/make/ostrom-integration/docs/energy/">energy and cost</a></li></ol></nav></aside> <div class="prose"><h2 id="settings"><a class="header-anchor" href="#settings" aria-hidden="true">#</a>Settings</h2>
+<p>All settings are entered when you add the integration. Change them later under Settings › Devices &#x26; services › Ostrom Integration › “Configure”. The integration checks the new credentials and reloads.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td>Client ID</td><td>none</td><td>Ostrom API client ID</td></tr><tr><td>Client Secret</td><td>none</td><td>Ostrom API client secret</td></tr><tr><td>ZIP Code</td><td>none</td><td>Spot prices are requested for this ZIP code</td></tr><tr><td>Environment</td><td>Production</td><td>”Production” uses <code>production.ostrom-api.io</code>, “Sandbox” uses <code>sandbox.ostrom-api.io</code></td></tr></tbody></table>
+<p>There are no other options. The update interval is fixed at 10 minutes.</p>
+<h2 id="sensors"><a class="header-anchor" href="#sensors" aria-hidden="true">#</a>Sensors</h2>
+<p>All prices are <code>(grossKwhPrice + grossKwhTaxAndLevies) / 100</code> in €/kWh, rounded to four decimals. They include VAT, taxes and levies, not the monthly base fee or grid fees.</p>
+<p>The integration requests prices from midnight today (local time) to midnight the day after tomorrow. The API returns tomorrow’s hours once Ostrom publishes them in the afternoon. Average, lowest and highest are calculated over all returned hours, so in the afternoon they cover today and tomorrow.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Sensor</th><th>Unit</th><th>Shows</th></tr></thead><tbody><tr><td>Spot Price</td><td>€/kWh</td><td>Price of the current hour</td></tr><tr><td>Next Hour Price</td><td>€/kWh</td><td>Price of the next hour</td></tr><tr><td>Average Price</td><td>€/kWh</td><td>Average over all returned hours</td></tr><tr><td>Lowest Price</td><td>€/kWh</td><td>Lowest of all returned hours</td></tr><tr><td>Highest Price</td><td>€/kWh</td><td>Highest of all returned hours</td></tr><tr><td>Lowest Price Time</td><td>timestamp</td><td>Start of the earliest hour with the lowest price</td></tr><tr><td>Highest Price Time</td><td>timestamp</td><td>Start of the earliest hour with the highest price</td></tr></tbody></table>
+<p>With an English setup the entity IDs are <code>sensor.ostrom_energy_spot_price</code>, <code>sensor.ostrom_energy_average_price</code>, <code>sensor.ostrom_energy_lowest_price</code>, <code>sensor.ostrom_energy_highest_price</code>, <code>sensor.ostrom_energy_lowest_price_time</code>, <code>sensor.ostrom_energy_highest_price_time</code> and <code>sensor.ostrom_ostrom_integration_next_hour_price</code>. The names depend on the language Home Assistant used during setup.</p>
+<h3 id="attributes-of-spot-price"><a class="header-anchor" href="#attributes-of-spot-price" aria-hidden="true">#</a>Attributes of “Spot Price”</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Attribute</th><th>Content</th></tr></thead><tbody><tr><td><code>prices</code></td><td>Every hourly price, keyed by the local start time in ISO format</td></tr><tr><td><code>average_price</code>, <code>min_price</code>, <code>max_price</code></td><td>Same values as the separate sensors</td></tr><tr><td><code>next_price</code></td><td>Price of the next hour</td></tr><tr><td><code>lowest_price_time</code>, <code>highest_price_time</code></td><td>Local ISO timestamps</td></tr><tr><td><code>current_hour</code></td><td>Current hour as <code>HH:00</code></td></tr></tbody></table>
+<h3 id="attributes-of-the-time-sensors"><a class="header-anchor" href="#attributes-of-the-time-sensors" aria-hidden="true">#</a>Attributes of the time sensors</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Attribute</th><th>Content</th></tr></thead><tbody><tr><td><code>formatted_time</code></td><td>12-hour time, for example <code>03:00 AM</code></td></tr><tr><td><code>time_date</code></td><td>Date, time and time zone</td></tr><tr><td><code>is_today</code></td><td><code>true</code> if the hour is today</td></tr><tr><td><code>is_tomorrow</code></td><td><code>true</code> if the hour is tomorrow</td></tr></tbody></table>
+<h3 id="example-chart-of-today-and-tomorrow"><a class="header-anchor" href="#example-chart-of-today-and-tomorrow" aria-hidden="true">#</a>Example: chart of today and tomorrow</h3>
+<p>The <code>prices</code> attribute feeds an <a href="https://github.com/RomRider/apexcharts-card" rel="noopener">ApexCharts Card</a> directly:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">type</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">custom:apexcharts-card</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">graph_span</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">48h</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">span</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">  start</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">day</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">series</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  - </span><span style="color:#22863A;--shiki-dark:#85E89D">entity</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">sensor.ostrom_energy_spot_price</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    type</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">column</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    data_generator</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#D73A49;--shiki-dark:#F97583">|</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">      return Object.entries(entity.attributes.prices || {})</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">        .map(([t, v]) => [new Date(t).getTime(), v]);</span></span></code></pre>
+<p>The <a href="https://github.com/oliverwehrens/homeassistant_ostrom_integration#-example-dashboard" rel="noopener">README</a> has a complete dashboard with prices, price history and consumption and cost per hour, day and month.</p>
+<h2 id="errors-and-rate-limits"><a class="header-anchor" href="#errors-and-rate-limits" aria-hidden="true">#</a>Errors and rate limits</h2>
+<ul>
+<li><strong>Token requests:</strong> on HTTP 429 the integration retries up to 4 times. It waits for the <code>Retry-After</code> header if present, otherwise 5, 15 and 45 seconds, never more than 120 seconds.</li>
+<li><strong>Network errors:</strong> token requests are retried after 5 seconds, up to 4 attempts.</li>
+<li><strong>Price updates:</strong> on rate limits (HTTP 429), network errors and timeouts the sensors keep their last values. Other HTTP errors, such as a 500 from the API, make them unavailable until the next successful update.</li>
+<li><strong>Wrong credentials:</strong> the log says “Could not obtain an Ostrom access token”. Fix them under “Configure”.</li>
+</ul></div> </div> </article>  </main> <footer class="site-footer"> <div class="wrap footer-inner"> <div> <span class="dim">©</span> 2026 Oliver Wehrens
+<span class="sep">·</span> <span class="dim">built, printed, soldered.</span> </div> <ul class="footer-links"> <li><a href="/">blog</a></li> <li><a href="/rss.xml">rss</a></li> </ul> </div> </footer> <script type="module" src="/_astro/MakeLayout.astro_astro_type_script_index_0_lang.9-8_K50b.js"></script> </body> </html>
